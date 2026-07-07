@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextGen Creators — Documento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'ui-sans-serif', 'system-ui'],
+            oswald: ['Oswald', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui;
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .text-brand-gradient {
+      background: linear-gradient(135deg, #a78bfa 0%, #818cf8 25%, #60a5fa 50%, #93c5fd 75%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-brand-gradient-warm {
+      background: linear-gradient(90deg, #c084fc 0%, #818cf8 40%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .divider-gradient {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(129,140,248,0.3) 50%, transparent 100%);
+    }
+
+    .divider-gradient-left {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(129,140,248,0.4) 0%, transparent 100%);
+    }
+
+    .section-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #818cf8;
+    }
+
+    .bullet {
+      width: 5px;
+      height: 5px;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 10px;
+    }
+
+    .doc-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    @media (max-width: 640px) {
+      .doc-container { padding: 0 20px; }
+    }
+
+    /* NG Logo */
+    .ng-logo {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+    }
+    .ng-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      background: linear-gradient(135deg, rgba(167,139,250,0.4), rgba(96,165,250,0.4)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    .ng-ring-outer {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, rgba(167,139,250,0.15), rgba(96,165,250,0.15)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    .ng-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, #c084fc 0%, #818cf8 30%, #60a5fa 60%, #e2e8f0 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .ng-play {
+      position: absolute;
+      top: 50%;
+      left: 54%;
+      transform: translate(-50%, -50%);
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 10px solid rgba(96,165,250,0.6);
+    }
+
+    .card-subtle {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .value-card {
+      background: rgba(255,255,255,0.015);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: border-color 0.4s ease;
+    }
+    .value-card:hover {
+      border-color: rgba(129,140,248,0.2);
+    }
+
+    .method-pill {
+      background: linear-gradient(135deg, rgba(129,140,248,0.15), rgba(96,165,250,0.15));
+      border: 1px solid rgba(129,140,248,0.2);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- COVER -->
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 pb-20 relative">
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 40% at 50% 45%, rgba(99,102,241,0.08) 0%, transparent 70%);"></div>
+
+    <div class="relative z-10 text-center">
+      <!-- NG Logo -->
+      <div class="ng-logo mb-10">
+        <div class="ng-ring-outer"></div>
+        <div class="ng-ring"></div>
+        <span class="ng-text">NG</span>
+        <div class="ng-play"></div>
+      </div>
+
+      <!-- NEXTGEN -->
+      <h1 class="font-oswald text-5xl sm:text-6xl md:text-7xl font-500 tracking-[0.08em] uppercase leading-none mb-3 text-brand-gradient">
+        NextGen
+      </h1>
+      <!-- CREATORS -->
+      <p class="font-oswald text-2xl sm:text-3xl md:text-4xl font-300 tracking-[0.25em] uppercase text-white/70 mb-8">
+        Creators
+      </p>
+      <!-- Tagline -->
+      <p class="text-[11px] sm:text-xs font-medium tracking-[0.3em] uppercase text-white/30">
+        Crea &nbsp;•&nbsp; Conecta &nbsp;•&nbsp; Impacta
+      </p>
+    </div>
+  </div>
+
+  <div class="doc-container">
+    <div class="divider-gradient mb-16"></div>
+
+    <!-- NUESTRA HISTORIA -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">01</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-8">
+        Nuestra <span class="text-brand-gradient-warm">Historia</span>
+      </h2>
+      <div class="space-y-5 text-neutral-400 text-[15px] leading-[1.8]">
+        <p>NextGen Creators nació con una idea simple: <span class="text-white/90 font-medium">democratizar el acceso a las oportunidades</span> que ofrece la economía digital.</p>
+        <p>Vivimos en una época donde millones de personas consumen contenido cada día, pero solo una pequeña parte sabe cómo transformar esa atención en una fuente de ingresos sostenible. Nuestra misión es cerrar esa brecha mediante educación práctica, estrategias probadas y una metodología accesible para cualquier persona.</p>
+        <p>Creemos que comenzar un negocio digital no debería depender de tener equipos costosos, conocimientos técnicos avanzados o una gran inversión inicial. Por eso desarrollamos un sistema que permite aprender y ejecutar todo el proceso utilizando únicamente <span class="text-indigo-400/80 font-medium">un teléfono celular</span>.</p>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- QUIÉNES SOMOS -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">02</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-8">
+        Quiénes <span class="text-brand-gradient-warm">Somos</span>
+      </h2>
+      <div class="space-y-5 text-neutral-400 text-[15px] leading-[1.8]">
+        <p>Somos una academia digital especializada en la formación de creadores de contenido y emprendedores digitales.</p>
+        <p>Nuestro propósito es enseñar cómo construir <span class="text-white/90 font-medium">activos digitales que generen oportunidades de ingresos</span> a través de estrategias de contenido, crecimiento en redes sociales y desarrollo de audiencias.</p>
+        <p class="text-white/80 font-medium text-[15px] leading-[1.8]">Más que enseñar a crear videos, enseñamos a comprender cómo funciona la atención en internet y cómo utilizarla de forma estratégica.</p>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- NUESTRA FILOSOFÍA -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">03</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-8">
+        Nuestra <span class="text-brand-gradient-warm">Filosofía</span>
+      </h2>
+      <p class="text-neutral-400 text-[15px] leading-[1.8] mb-8">En NextGen Creators creemos que:</p>
+
+      <div class="space-y-5 mb-10">
+        <div class="flex gap-4">
+          <div class="bullet"></div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">La educación debe ser <span class="text-white/90">práctica y aplicable</span>.</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="bullet"></div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">La tecnología debe facilitar el crecimiento, <span class="text-white/90">no convertirse en una barrera</span>.</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="bullet"></div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">El contenido es uno de los <span class="text-white/90">activos más valiosos</span> de la economía moderna.</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="bullet"></div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">Cualquier persona puede desarrollar habilidades digitales si cuenta con <span class="text-white/90">el método adecuado</span>.</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="bullet"></div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">La disciplina y la constancia generan resultados más sólidos que <span class="text-white/90">buscar fórmulas rápidas</span>.</p>
+        </div>
+      </div>
+
+      <div class="card-subtle p-6 sm:p-8">
+        <p class="text-neutral-300 text-[15px] leading-[1.8]">
+          No vendemos la idea de hacerse rico de la noche a la mañana. Enseñamos habilidades que pueden convertirse en oportunidades reales cuando se aplican con <span class="text-indigo-400/90 font-medium">compromiso y consistencia</span>.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section class="mb-20">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <!-- Misión -->
+        <div>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="section-number">04</span>
+            <div class="flex-1 divider-gradient-left"></div>
+          </div>
+          <h2 class="font-oswald text-2xl sm:text-3xl font-500 tracking-[0.04em] uppercase mb-6">
+            Nuestra <span class="text-brand-gradient-warm">Misión</span>
+          </h2>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">Capacitar a miles de personas para que desarrollen habilidades digitales de alto valor y aprendan a utilizar las redes sociales como herramientas para crear oportunidades económicas, independientemente de su experiencia, ubicación geográfica o recursos disponibles.</p>
+        </div>
+        <!-- Visión -->
+        <div>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="section-number">05</span>
+            <div class="flex-1 divider-gradient-left"></div>
+          </div>
+          <h2 class="font-oswald text-2xl sm:text-3xl font-500 tracking-[0.04em] uppercase mb-6">
+            Nuestra <span class="text-brand-gradient-warm">Visión</span>
+          </h2>
+          <p class="text-neutral-400 text-[15px] leading-[1.8]">Convertirnos en una de las comunidades de formación para creadores digitales más importantes del mundo, impulsando una nueva generación de emprendedores capaces de construir negocios digitales sostenibles mediante la creación de contenido estratégico.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- QUÉ HACEMOS -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">06</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-4">
+        Qué <span class="text-brand-gradient-warm">Hacemos</span>
+      </h2>
+      <p class="text-neutral-400 text-[15px] leading-[1.8] mb-10">Desarrollamos programas de entrenamiento enfocados en:</p>
+
+      <div class="space-y-0">
+        <div class="flex items-start gap-4 py-4 border-b border-white/[0.04]">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Creación de contenido estratégico.</p>
+        </div>
+        <div class="flex items-start gap-4 py-4 border-b border-white/[0.04]">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Producción de contenido desde dispositivos móviles.</p>
+        </div>
+        <div class="flex items-start gap-4 py-4 border-b border-white/[0.04]">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Modelos de contenido faceless (sin mostrar el rostro).</p>
+        </div>
+        <div class="flex items-start gap-4 py-4 border-b border-white/[0.04]">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Psicología de la atención y retención.</p>
+        </div>
+        <div class="flex items-start gap-4 py-4 border-b border-white/[0.04]">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Crecimiento orgánico en redes sociales.</p>
+        </div>
+        <div class="flex items-start gap-4 py-4 border-b border-white/[0.04]">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Estrategias de monetización mediante contenido.</p>
+        </div>
+        <div class="flex items-start gap-4 py-4">
+          <div class="bullet"></div>
+          <p class="text-neutral-300 text-[15px] leading-[1.8]">Optimización de procesos utilizando herramientas digitales.</p>
+        </div>
+      </div>
+
+      <div class="card-subtle p-6 sm:p-8 mt-8">
+        <p class="text-neutral-400 text-[15px] leading-[1.8]">Nuestro objetivo no es enseñar una plataforma específica, sino desarrollar habilidades que puedan adaptarse a la evolución constante del entorno digital.</p>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- NUESTRO MÉTODO -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">07</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-4">
+        Nuestro <span class="text-brand-gradient-warm">Método</span>
+      </h2>
+      <p class="text-neutral-400 text-[15px] leading-[1.8] mb-10">Nuestra metodología está diseñada para ser:</p>
+
+      <div class="space-y-4">
+        <div class="flex items-start gap-5">
+          <div class="method-pill px-3 py-1.5 flex-shrink-0 mt-0.5">
+            <span class="font-oswald text-[11px] font-600 tracking-[0.1em] uppercase text-indigo-300/80">Práctica</span>
+          </div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8] pt-1">Aprender haciendo.</p>
+        </div>
+        <div class="flex items-start gap-5">
+          <div class="method-pill px-3 py-1.5 flex-shrink-0 mt-0.5">
+            <span class="font-oswald text-[11px] font-600 tracking-[0.1em] uppercase text-indigo-300/80">Accesible</span>
+          </div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8] pt-1">Solo necesitas un teléfono celular y conexión a internet.</p>
+        </div>
+        <div class="flex items-start gap-5">
+          <div class="method-pill px-3 py-1.5 flex-shrink-0 mt-0.5">
+            <span class="font-oswald text-[11px] font-600 tracking-[0.1em] uppercase text-indigo-300/80">Estructurada</span>
+          </div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8] pt-1">Cada módulo desarrolla una habilidad específica que se integra con las demás.</p>
+        </div>
+        <div class="flex items-start gap-5">
+          <div class="method-pill px-3 py-1.5 flex-shrink-0 mt-0.5">
+            <span class="font-oswald text-[11px] font-600 tracking-[0.1em] uppercase text-indigo-300/80">Actualizada</span>
+          </div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8] pt-1">Adaptamos continuamente nuestros procesos a los cambios del ecosistema digital.</p>
+        </div>
+        <div class="flex items-start gap-5">
+          <div class="method-pill px-3 py-1.5 flex-shrink-0 mt-0.5">
+            <span class="font-oswald text-[11px] font-600 tracking-[0.1em] uppercase text-indigo-300/80">Escalable</span>
+          </div>
+          <p class="text-neutral-400 text-[15px] leading-[1.8] pt-1">Las habilidades adquiridas pueden aplicarse en diferentes plataformas y modelos de negocio.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- NUESTRA COMUNIDAD -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">08</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-8">
+        Nuestra <span class="text-brand-gradient-warm">Comunidad</span>
+      </h2>
+      <div class="space-y-5 text-neutral-400 text-[15px] leading-[1.8]">
+        <p>NextGen Creators es más que una academia.</p>
+        <p>Es una comunidad donde personas con objetivos similares comparten conocimientos, experiencias, avances y aprendizajes.</p>
+        <p>Fomentamos un ambiente basado en la <span class="text-white/90 font-medium">colaboración, el respeto y el crecimiento continuo</span>, porque creemos que aprender junto a otros acelera el desarrollo de cualquier creador.</p>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- NUESTROS VALORES -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">09</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-10">
+        Nuestros <span class="text-brand-gradient-warm">Valores</span>
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="value-card p-6">
+          <h4 class="font-oswald text-base font-500 uppercase tracking-[0.06em] text-white/80 mb-2">Innovación</h4>
+          <p class="text-neutral-500 text-[14px] leading-[1.7]">Buscamos constantemente nuevas formas de crear valor.</p>
+        </div>
+        <div class="value-card p-6">
+          <h4 class="font-oswald text-base font-500 uppercase tracking-[0.06em] text-white/80 mb-2">Transparencia</h4>
+          <p class="text-neutral-500 text-[14px] leading-[1.7]">Comunicamos con honestidad lo que enseñamos y lo que requiere esfuerzo para lograr resultados.</p>
+        </div>
+        <div class="value-card p-6">
+          <h4 class="font-oswald text-base font-500 uppercase tracking-[0.06em] text-white/80 mb-2">Disciplina</h4>
+          <p class="text-neutral-500 text-[14px] leading-[1.7]">El crecimiento sostenible nace de la constancia.</p>
+        </div>
+        <div class="value-card p-6">
+          <h4 class="font-oswald text-base font-500 uppercase tracking-[0.06em] text-white/80 mb-2">Excelencia</h4>
+          <p class="text-neutral-500 text-[14px] leading-[1.7]">Mejoramos continuamente nuestros procesos y contenidos.</p>
+        </div>
+        <div class="value-card p-6">
+          <h4 class="font-oswald text-base font-500 uppercase tracking-[0.06em] text-white/80 mb-2">Comunidad</h4>
+          <p class="text-neutral-500 text-[14px] leading-[1.7]">Crecemos compartiendo conocimiento.</p>
+        </div>
+        <div class="value-card p-6">
+          <h4 class="font-oswald text-base font-500 uppercase tracking-[0.06em] text-white/80 mb-2">Libertad</h4>
+          <p class="text-neutral-500 text-[14px] leading-[1.7]">Creemos que las habilidades digitales pueden ampliar las oportunidades personales y profesionales.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- NUESTRO COMPROMISO -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="section-number">10</span>
+        <div class="flex-1 divider-gradient-left"></div>
+      </div>
+      <h2 class="font-oswald text-3xl sm:text-4xl font-500 tracking-[0.04em] uppercase mb-8">
+        Nuestro <span class="text-brand-gradient-warm">Compromiso</span>
+      </h2>
+      <div class="space-y-5 text-neutral-400 text-[15px] leading-[1.8]">
+        <p>Nos comprometemos a proporcionar formación práctica, herramientas útiles y una comunidad que impulse el desarrollo de nuestros miembros.</p>
+        <p>Cada actualización, recurso y programa que incorporamos tiene un propósito: ayudar a nuestros estudiantes a desarrollar competencias que les permitan aprovechar las oportunidades de la economía digital con <span class="text-white/90 font-medium">criterio, creatividad y una visión de largo plazo</span>.</p>
+      </div>
+    </section>
+
+    <div class="divider-gradient mb-20"></div>
+
+    <!-- BIENVENIDO -->
+    <section class="mb-24">
+      <div class="text-center">
+        <div class="flex items-center justify-center gap-4 mb-10">
+          <div class="w-12 divider-gradient-left"></div>
+          <span class="section-number">11</span>
+          <div class="w-12" style="height:1px;background:linear-gradient(90deg, rgba(129,140,248,0.4), transparent);"></div>
+        </div>
+
+        <h2 class="font-oswald text-3xl sm:text-4xl md:text-5xl font-500 tracking-[0.04em] uppercase mb-10 leading-tight">
+          Bienvenido a<br><span class="text-brand-gradient">NextGen Creators</span>
+        </h2>
+
+        <div class="space-y-5 text-neutral-400 text-[15px] leading-[1.8] max-w-xl mx-auto mb-12">
+          <p>No solo estás entrando a una academia.</p>
+          <p>Estás entrando a una comunidad que cree en el aprendizaje continuo, en la innovación y en el poder de las habilidades digitales para abrir nuevas oportunidades.</p>
+          <p>Nuestro objetivo es acompañarte en ese camino, proporcionándote conocimiento, metodología y una comunidad comprometida con crecer junto a ti.</p>
+        </div>
+
+        <p class="font-oswald text-xl sm:text-2xl font-500 tracking-[0.02em] uppercase leading-snug text-white/80">
+          Bienvenido a la nueva generación de creadores.
+          <span class="text-brand-gradient block mt-2">Bienvenido a NextGen Creators.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom logo mark -->
+    <div class="flex flex-col items-center pb-16">
+      <div class="ng-logo mb-6" style="width:60px;height:60px;">
+        <div class="ng-ring"></div>
+        <span class="ng-text" style="font-size:24px;">NG</span>
+        <div class="ng-play" style="border-top-width:3px;border-bottom-width:3px;border-left-width:5px;"></div>
+      </div>
+      <p class="text-[10px] tracking-[0.3em] uppercase text-white/15">Crea • Conecta • Impacta</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
